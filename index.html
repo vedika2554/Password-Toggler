@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Show & Hide Password</title>
+    <style>
+     body {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.main-container {
+  width: 320px;
+  padding: 25px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.input-container {
+  background: white;
+  padding: 12px 15px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.user-input {
+  border: none;
+  flex: 1;
+  font-size: 16px;
+  font-family: "Poppins", sans-serif;
+  color: #333;
+}
+
+.user-input::placeholder {
+  color: #888;
+}
+
+.user-input:focus {
+  outline: none;
+}
+
+.view-icon {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.view-icon:hover {
+  transform: scale(1.15);
+}
+    </style>
+  </head>
+  <body>
+    <div class="main-container">
+      <div class="input-container">
+        <input
+          type="password"
+          id="user-input"
+          placeholder="Enter Password"
+          class="user-input"
+        />
+        <img
+          src="https://cdn-icons-png.flaticon.com/128/2767/2767146.png"
+          id="view"
+          alt="view"
+          class="view-icon"
+          onclick="handleEyeClick()"
+        />
+      </div>
+    </div>
+
+    <script>
+      function handleEyeClick() {
+        const inputElement = document.getElementById("user-input");
+        const viewElement = document.getElementById("view");
+
+        if (inputElement.type === "password") {
+          inputElement.type = "text";
+          viewElement.src = "https://cdn-icons-png.flaticon.com/128/2767/2767194.png";
+        } else {
+          inputElement.type = "password";
+          viewElement.src = "https://cdn-icons-png.flaticon.com/128/2767/2767146.png";
+        }
+      }
+    </script>
+  </body>
+</html>
